@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .flowers {
+      font-size: 2rem;
+      margin: 20px 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #d81b60;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="questionBox">
+    <h1>Hey Beautiful ❤️</h1>
+    <p id="questionText">Do you love Khalid? 🥺❤️</p>
+    <div style="margin-top:20px;">
+      <button onclick="nextQuestion(true)" style="padding:12px 25px; margin:10px; border:none; border-radius:12px; background:#e91e63; color:white; font-size:1rem; cursor:pointer;">Yes ❤️</button>
+      <button onclick="nextQuestion(false)" style="padding:12px 25px; margin:10px; border:none; border-radius:12px; background:#f8bbd0; color:#333; font-size:1rem; cursor:pointer;">No 😅</button>
+    </div>
+  </div>
+
+  <div class="container" id="loveLetter" style="display:none;">
+    <h1>To My Beautiful Girl ❤️</h1>
+
+    <div class="flowers">🌹 🌸 💐 🌷 🌺</div>
+
+    <p>
+      Hello RAQIYA❤️
+      Every moment with you feels like magic.<br><br>
+      Your smile brightens my darkest days,
+      your voice brings peace to my heart,
+      and your love makes my world complete. ❤️<br><br>
+
+      If I had one wish,
+      I would wish to keep you smiling forever.
+      Because your happiness means everything to me. 💕<br><br>
+
+      You are not just special,
+      you are my favorite person,
+      my peace,
+      and my sweetest love story. 💖
+    </p>
+
+    <div class="signature">
+      Forever Yours ❤️
+    </div>
+  </div>
+
+  <script>
+    let step = 1;
+
+    function nextQuestion(answer) {
+      const questionText = document.getElementById('questionText');
+
+      if (!answer) {
+        questionText.innerHTML = "Wrong answer 😏 Try again... Do you love Khalid? ❤️";
+        return;
+      }
+
+      if (step === 1) {
+        questionText.innerHTML = "Would you like to go on a date with Khalid? 🌹💕";
+        step = 2;
+      } else {
+        document.getElementById('questionBox').style.display = 'none';
+        document.getElementById('loveLetter').style.display = 'block';
+      }
+    }
+
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      const emojis = ['❤️', '💖', '💕', '💘', '🌹', '✨'];
+      heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
